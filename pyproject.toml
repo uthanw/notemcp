@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notemcp"
+version = "0.1.0"
+description = "Standalone local MCP server for a Markdown notes corpus: inverted-index search (latin words + CJK bigrams) and fast grep"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "notemcp" }]
+keywords = ["mcp", "notes", "knowledge-base", "inverted-index", "grep"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mcp>=1.2.0,<2",
+]
+
+[project.scripts]
+notemcp = "notemcp.__main__:main"
+notemcp-http = "notemcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notemcp"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src"]
